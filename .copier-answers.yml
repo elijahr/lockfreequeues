@@ -1,18 +1,21 @@
-_commit: v0.4.0
+_commit: v0.8.1
 _src_path: gh:axiomantic/polyform
 author_email: elijahr@users.noreply.github.com
 author_name: Elijah Shaw-Rutschman
+ci_gpu_runner: none
 description: High-performance lock-free queues in Nim
 docs_engine: none
 enable_momus_review: true
 github_owner: elijahr
 has_c_cpp: false
+has_embedded: false
 has_nim: true
 has_python: false
 has_typescript: false
 license: MIT
 momus_base_url: https://openrouter.ai/api/v1
 momus_model: ~anthropic/claude-sonnet-latest
+nimony_ci: true
 package_name: lockfreequeues
 project_name: lockfreequeues
 repo_name: lockfreequeues
