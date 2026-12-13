@@ -13,6 +13,7 @@ The justfile is the canonical command surface. Don't memorize `nimble` invocatio
 |---|---|---|
 | Setup | `just setup` | Installs project dependencies |
 | Run tests | `just test` | Discovers and runs all test files via nimble test |
+| Fast unit tests | `just test-fast` | Bundles pure unit suites (`tests/unit/` or non-`*_integration.nim`) into one binary |
 | Lint | `just lint` | nph --check + nimble check |
 | Auto-format | `just fmt` | nph (in-place) |
 
@@ -43,6 +44,9 @@ Tests live in `tests/` and are discovered by `just test` / `nimble test`.
 
 - **src layout:** importable code lives under `src/lockfreequeues.nim` (single-file) or `src/lockfreequeues/` (multi-file).
 - **Testing:** stdlib `unittest` discovered via `just test`.
+- **Bounded test suites:** every Nim test task routes through `runSuite` in `lockfreequeues.nimble`, which runs each compiled suite under GNU `timeout --kill-after=10 <secs>` (default 300s) with stdin from the null device. Never add raw `nim c -r` / `nim r` calls to test tasks. Give heavy suites an explicit budget (`runSuite(file, timeoutSec = 600)`). `LOCKFREEQUEUES_TEST_TIMEOUT=<secs>` overrides the budget; `=0` is the only opt-out and is for local debugging only. Without GNU `timeout`/`gtimeout` (stock macOS, Windows) the runner falls back to the portable `scripts/bounded_run.nim` (compiled once into `nimcache/tools/`), so suites stay bounded with no extra installs; `LOCKFREEQUEUES_FORCE_PORTABLE_TIMEOUT=1` forces that fallback (used to test it where GNU `timeout` exists). The task only refuses to run if that helper fails to compile.
+- **Fast bundled unit tests (`just test-fast` / `nimble testFast`):** place pure unit suites under `tests/unit/t*.nim` (or mark heavy integration suites as `tests/*_integration.nim`). `just test-fast` compiles matching unit suites into one binary under `nimcache/megatest.nim` with the same wall-clock timeout, while `just test` runs every suite individually.
+- **Cross-workspace compiler caching:** `config.nims`, `.envrc`, and CMake apply `-ffile-prefix-map` (mapping the physical checkout root to `/lockfreequeues`) and configure `ccache` with `CCACHE_BASEDIR` and `CCACHE_NOHASHDIR=1`, while keeping `NIMCACHE` isolated per workspace (`nimcache/`). Set `CCACHE_DISABLE=1` or `POLYFORM_NO_CCACHE=1` to bypass `ccache`.
 - **Doc comments:** standard Nim `## ` doc comments parsed automatically into API references.
 - **Formatting authority:** `nph` is the only formatter (pinned to v0.7.0 in pre-commit, ci.yml, and Setup). Do not hand-format.
 - **Pre-commit guard:** `pre-commit` in CI and on commit (`nph`, `nimble check`, YAML, file hygiene).
