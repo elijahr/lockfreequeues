@@ -1,7 +1,7 @@
 import std/[os, strutils]
 
 # Package
-version = "5.1.8"
+version = "5.1.9"
 author = "Elijah Shaw-Rutschman"
 description = "Compatibility facade for lockfree — lock-free queues for Nim."
 license = "MIT"
