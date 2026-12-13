@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.9] - 2026-12-13
+
 ### Changed
 
+- **Upstream dependency bump (`typestates >= 0.14.1`)**: Updated `typestates` requirement in `lockfreequeues.nimble` to `requires "typestates >= 0.14.1"` (`cb7b75f`, PR #48).
 - **Polyform template upgrade (`v0.4.0` → `v0.8.1`)**: Adopted bounded Nim test execution (`runSuite` with GNU `timeout` / portable `scripts/bounded_run.nim` fallback), `just test-fast` / `nimble testFast`, cross-workspace `ccache` + `-ffile-prefix-map` support in `config.nims`, project-scoped `nimcache/` isolation in `nim.cfg` and `tests/config.nims`, repository branch-protection automation (`scripts/protect_repo.py`, `.github/rulesets/main-protection.json`), and onboarding lifecycle tooling (`scripts/onboard.py`, `just finish-onboarding`), while preserving all `lockfreequeues` multi-backend/MM/sanitizer test variants, examples, and DWCAS compiler flags.
 
 ## [5.1.8] - 2026-11-03
