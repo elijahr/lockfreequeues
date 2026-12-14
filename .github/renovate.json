@@ -3,6 +3,7 @@
   "extends": [
     "config:recommended"
   ],
+  "rangeStrategy": "update-lockfile",
   "customManagers": [
     {
       "customType": "regex",
@@ -49,6 +50,38 @@
         "just update-template",
         "```"
       ]
+    },
+    {
+      "description": "Group Nimble dependency updates with necessary-only range bumps",
+      "matchFileNames": [
+        "**/*.nimble"
+      ],
+      "rangeStrategy": "update-lockfile",
+      "groupName": "nimble dependencies"
+    },
+    {
+      "description": "Group non-major GitHub Actions updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "github-actions"
+    },
+    {
+      "description": "Group non-major dev and tooling dependency updates",
+      "matchDepTypes": [
+        "devDependencies",
+        "optional-dependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "dev dependencies"
     }
   ]
 }

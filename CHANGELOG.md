@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Polyform template upgrade (`v0.8.1` → `v0.9.0`)**: Switched to Renovate-only dependency version management (removed `.github/dependabot.yml` and `.github/workflows/dependabot-verify.yml`), updated `.github/renovate.json` with `rangeStrategy: "update-lockfile"` and grouped Nimble/GitHub Actions/dev rules, and added `.github/workflows/renovate-verify.yml`.
+
 ## [5.1.9] - 2026-12-13
 
 ### Changed
